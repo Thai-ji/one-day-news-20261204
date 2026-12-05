@@ -37,72 +37,6 @@ def spaced(x, y, t, f, fill, sp=2):
         d.text((x, y), ch, font=f, fill=fill); x += tw(ch, f) + sp
     return x
 
-# ---------------------------------------------------------------- data
-LEADS = [
- dict(n=1, tag='UKRAINE · WAR', head='Kyiv mourns 13, then missiles return',
-      body='Flags at half-mast Friday for 13 killed in 2–3 Dec strikes; ballistic missiles hit the capital again Friday evening.',
-      src='Reuters / Kyiv City', badge='CONFIRMED', scene='kyiv', geo=(50.45, 30.52)),
- dict(n=2, tag='INDONESIA · UNREST', head='Papua riot toll rises to 62',
-      body='Police said Friday 62 dead, 69 injured and 11,111 displaced after days of unrest.',
-      src='CNA / Polri', badge='OFFICIAL', scene='papua', geo=(-4.27, 138.08)),
- dict(n=3, tag='IRAN · HORMUZ · ENERGY', head='Iran claims 3 tankers hit mines',
-      body='IRGC said Friday three tankers exploded since Thursday night; no ship named, not independently verified.',
-      src='Reuters / IRGC', badge='CLAIM', scene='tanker', geo=(26.6, 56.3)),
-]
-CARDS = [
- dict(n=4, tag='INDIA · ECONOMY', head='India hikes repo to 6.00%', body='RBI +50bp surprise; inflation 6.1%, growth forecast 7.5%.', src='RBI / Reuters', badge='OFFICIAL', scene='bank', geo=(19.07, 72.88)),
- dict(n=5, tag='USA · JOBS', head='US payrolls shrink by 6,000', body='November jobs −6,000 vs +90,000 expected; jobless rate 4.0%.', src='BLS / CNBC', badge='OFFICIAL', scene='jobs', geo=(38.9, -77.0)),
- dict(n=6, tag='USA · MARKETS', head='Nvidia −7.8%, Nasdaq −2.37%', body='AI sell-off on report OpenAI revenue ~20% below target.', src='WSJ / Reuters', badge='CONFIRMED', scene='chip', geo=(40.7, -74.0)),
- dict(n=7, tag='N.KOREA · DIPLOMACY', head='Kim back home by train', body='Arrived at dawn Friday after first state visit to China.', src='KCNA / Reuters', badge='OFFICIAL', scene='train', geo=(39.03, 125.75)),
- dict(n=8, tag='ECUADOR · CLIMATE', head='El Niño floods hit 13 provinces', body='1,343 people affected in 24 h; 14 floods, 10 landslides.', src='Primicias / SNGR', badge='OFFICIAL', scene='flood', geo=(-1.8, -78.2)),
- dict(n=9, tag='KENYA · SECURITY', head='Police helicopter crash-lands', body='All GSU officers aboard survive in Lamu; cause not yet known.', src='Kenyans.co.ke / NPS', badge='CONFIRMED', scene='heli', geo=(-2.27, 40.9)),
- dict(n=10, tag='AUSTRALIA · WEATHER', head='Sydney bakes at 41.7°C', body='First big heatwave of summer; total fire bans in force.', src='BoM / Weatherzone', badge='CONFIRMED', scene='heat', geo=(-33.87, 151.2)),
- dict(n=11, tag='ITALY · LABOUR', head='24-hour general strike', body='Grassroots unions halt trains, flights and schools Friday.', src='Unions / Transport', badge='CONFIRMED', scene='strike', geo=(41.9, 12.5)),
- dict(n=12, tag='UAE · SPORT · F1', head='Norris tops finale practice', body='Abu Dhabi FP2 1:25.178, 0.141s ahead of Verstappen.', src='BBC Sport / F1', badge='CONFIRMED', scene='f1', geo=(24.47, 54.6)),
- dict(n=13, tag='USA · SCIENCE · HEALTH', head='Ultrasound spots brain tumours', body='Caltech agent shows glioblastoma in mice, even through skull.', src='Nature Biomed. Eng.', badge='CONFIRMED', scene='brain', geo=(34.14, -118.13)),
- dict(n=14, tag='USA/CANADA · SPACE', head='Falcon 9 lofts radar sats', body='5 satellites incl. Canada\'s MDA Chorus; booster\'s 15th flight.', src='Spaceflight Now', badge='CONFIRMED', scene='rocket', geo=(28.5, -80.6)),
- dict(n=15, tag='USA · CULTURE · FILM', head='"The Odyssey" gets 19 nods', body='Record Critics Choice tally for Nolan\'s film, announced Friday.', src='Critics Choice / RTÉ', badge='CONFIRMED', scene='film', geo=(34.05, -118.4)),
-]
-BRIEFS = [
- ('FRANCE', 'Ten-man PSG win 10th straight, 2-0 at Toulouse', 'Reuters', 'sport', 'eu'),
- ('S.AFRICA', 'Beat Bangladesh by 123 runs, lead ODIs 2-0', 'ESPNcricinfo', 'sport', 'af'),
- ('SWITZERLAND', 'Chess: Sindarov leads Gukesh 5½–3½', 'FIDE', 'sport', 'eu'),
- ('UK/FRANCE', 'Reject Russian "call transcript" as fake', 'GOV.UK', 'politics', 'eu'),
- ('UK', 'IMO agrees shipping-emissions framework', 'EU Commission', 'climate', 'eu'),
- ('CHINA', 'MiniMax shares up to +42% on M4 model', 'SCMP', 'tech', 'as'),
- ('MEXICO', 'Judge jails Valle de Bravo mayor', 'Maya Com.', 'justice', 'am'),
- ('S.KOREA', 'Yoon drone term cut to 23 years', 'Yonhap', 'justice', 'as'),
- ('USA', 'Bolton gets 6 months over classified info', 'Politico', 'justice', 'am'),
- ('PHILIPPINES', 'VP Sara Duterte testifies at trial', 'Philstar', 'politics', 'as'),
- ('RUSSIA', 'Sarov blast kills 5 (Thu night, told Fri)', 'AP', 'disaster', 'eu'),
- ('URUGUAY', 'Mercosur chair passes to Milei', 'Rio Times', 'politics', 'am'),
- ('JAPAN/FIJI', 'Pacific Islands summit set for Yokohama', 'Jiji', 'diplomacy', 'oc'),
- ('S.AFRICA', 'Smart ID opened to permanent residents', 'Polity', 'society', 'af'),
- ('SPAIN', 'Madrid wins EU Access City Award 2027', 'EU Commission', 'society', 'eu'),
- ('CANADA', 'Jobs +24,000; jobless 6.4%', 'StatCan', 'economy', 'am'),
- ('TUNISIA', 'Migrant boat sinks, 23 dead', 'Reuters', 'disaster', 'af'),
- ('SOMALIA', 'Cholera cases hit yearly high', 'WHO / Reuters', 'health', 'af'),
- ('PAKISTAN', 'Militants seize hostages at Reko Diq', 'Reuters', 'conflict', 'as'),
- ('PAKISTAN', 'Offers to host Iran–US talks', 'The Hindu', 'diplomacy', 'as'),
- ('SAUDI', 'Houthi cruise missile intercepted 01:04 UTC', 'SPA', 'conflict', 'me'),
- ('LEBANON', 'Hezbollah supporters block Beirut roads', 'AP', 'politics', 'me'),
- ('GAZA', 'Board of Peace demands supplies flow', 'Al Jazeera', 'aid', 'me'),
- ('PARIS', '40 nations target Russia shadow fleet', 'gCaptain', 'security', 'eu'),
- ('S.KOREA', 'Kospi slides more than 5%', 'Yonhap', 'markets', 'as'),
- ('MARKETS', 'Gold −2.5%, silver −5.7%; Bitcoin tests $50k', 'ET / AP', 'markets', 'wo'),
- ('AUSTRALIA', 'Woolworths hack: 14m records exposed', 'ABC', 'tech', 'oc'),
- ('KAZAKHSTAN', 'Central bank holds at 15.75%', 'NBK', 'economy', 'as'),
- ('MOZAMBIQUE', 'Debt-relief talks advance', 'Reuters', 'economy', 'af'),
- ('DR CONGO', 'Rebel violence rages in the east', 'Reuters', 'conflict', 'af'),
- ('CUBA', 'Pilot drops leaflets over Havana', 'AP', 'politics', 'am'),
- ('SWITZERLAND', 'OSCE ministers end Lugano meeting', 'OSCE', 'diplomacy', 'eu'),
- ('TECH', 'Big Tech urges post-quantum encryption', 'Politico EU', 'tech', 'wo'),
-]
-NUMBERS = [('62', 'Papua toll', 'police, Fri'), ('6.00%', 'India repo', 'rate'), ('−6,000', 'US jobs', 'November'),
-           ('−2.37%', 'Nasdaq', 'close'), ('41.7°C', 'Sydney', 'Airport'), ('19', 'Odyssey', 'nominations')]
-TIMELINE = [('01:04', 'Saudi intercept'), ('04:44', 'RBI hike'), ('12:55', 'Falcon 9'), ('13:00', 'F1 FP2'), ('13:30', 'US payrolls'), ('14:00', 'Chess G9')]
-N_TOTAL = 15 + len(BRIEFS)
-
 # ---------------------------------------------------------------- scenes
 def flag(x, y, w, h, cols, vertical=False):
     n = len(cols)
@@ -166,7 +100,6 @@ def scene(kind, x, y, w, h):
             for a in range(0, 360, 40):
                 d.line([px, py, px + 11 * math.cos(math.radians(a)), py + 11 * math.sin(math.radians(a))], fill=(200, 50, 30), width=2)
             d.ellipse([px - 5, py - 5, px + 5, py + 5], fill=(240, 200, 60))
-            d.text((px + 8, py - 22), '?', font=SER_B(14), fill=(150, 20, 20))
         d.text((X(.3), Y(.72)), 'Strait of Hormuz', font=SER_I(9), fill=(20, 60, 80))
     elif kind == 'bank':
         d.rectangle([x, y, x + w, y + h], fill=(232, 240, 236))
@@ -277,77 +210,183 @@ def scene(kind, x, y, w, h):
         t = '19'; f = SER_B(24); d.text((X(.72) - tw(t, f) / 2, Y(.0)), t, font=f, fill=(176, 120, 20))
         t = 'nominations'; f = SANS_B(10); d.text((X(.72) - tw(t, f) / 2, Y(.68)), t, font=f, fill=INK)
 
+
+BADGE = {'CONFIRMED': GREEN, 'OFFICIAL': NAVYB, 'CLAIM': RED, 'REPORTED': AMBER, 'STUDY': (102, 64, 140)}
+SANS_C = lambda s: F('DejaVuSansCondensed.ttf', s)
+SANS_CB = lambda s: F('DejaVuSansCondensed-Bold.ttf', s)
+SERC_B = lambda s: F('DejaVuSerifCondensed-Bold.ttf', s)
+
+# ---------------------------------------------------------------- extra scenes
+def scene2(kind, x, y, w, h):
+    X = lambda f: x + f * w; Y = lambda f: y + f * h
+    if kind == 'rout':
+        d.rectangle([x, y, x + w, y + h], fill=(24, 34, 62))
+        panels = [('KOSPI', '−5.01%', [0, .1, .05, .2, .45, .6, .95, 1.0]),
+                  ('NVIDIA', '−7.8%', [0, .05, .15, .1, .4, .7, .85, 1.0]),
+                  ('NASDAQ', '−2.37%', [0, .1, .2, .25, .5, .55, .8, 1.0])]
+        pw = (w - 46) / 3
+        for i, (lab, pct, ys) in enumerate(panels):
+            px = x + 38 + i * (pw + 4)
+            d.rectangle([px, y + 4, px + pw, y + h - 4], fill=(34, 48, 84))
+            d.text((px + 6, y + 7), lab, font=SANS_B(10), fill=(200, 210, 230))
+            f = SANS_B(15); d.text((px + 6, y + 20), pct, font=f, fill=(255, 120, 100))
+            pts = [(px + 8 + k * (pw - 16) / (len(ys) - 1), y + 44 + v * (h - 56)) for k, v in enumerate(ys)]
+            d.line(pts, fill=(255, 110, 90), width=3)
+            for gx in range(1, 4): d.line([px + 6, y + 44 + gx * (h - 56) / 4, px + pw - 6, y + 44 + gx * (h - 56) / 4], fill=(52, 66, 104))
+            d.line(pts, fill=(255, 110, 90), width=3)
+    elif kind == 'boat':
+        d.rectangle([x, y, x + w, Y(.55)], fill=(40, 56, 92))
+        d.rectangle([x, Y(.55), x + w, y + h], fill=(28, 70, 104))
+        d.ellipse([X(.8), Y(.12), X(.8) + 14, Y(.12) + 14], fill=(240, 230, 200))
+        for k in range(4):
+            yy = Y(.65 + k * .09)
+            d.line([(X(i / 24), yy + (2 if i % 2 else -2)) for i in range(25)], fill=(70, 120, 150), width=1)
+        d.polygon([(X(.28), Y(.62)), (X(.58), Y(.5)), (X(.6), Y(.6)), (X(.34), Y(.74))], fill=(150, 120, 90))
+        for fx in (.68, .76, .84): d.ellipse([X(fx) - 4, Y(.72) - 3, X(fx) + 4, Y(.72) + 3], fill=(240, 120, 40))
+        d.text((X(.05), Y(.12)), 'off Chebba', font=SER_I(10), fill=(210, 214, 230))
+    else:
+        scene(kind, x, y, w, h)
+
+# ---------------------------------------------------------------- data
+LEADS = [
+ dict(n=1, tag='UKRAINE · WAR', stamp='DAY OF MOURNING', head='Kyiv mourns its dead, then missiles return',
+      body='Flags at half-mast Friday for 13 killed in strikes on 2–3 Dec. By evening the mayor reported a new ballistic-missile attack.',
+      why='Mourning and a fresh attack on the same day.',
+      src='Reuters · Kyiv city administration', badge='CONFIRMED', scene='kyiv', geo=(50.45, 30.52)),
+ dict(n=2, tag='MARKETS · AI', head='AI-stock rout from Seoul to Wall Street',
+      body='Kospi closed 5.01% lower. Nvidia fell 7.8% and the Nasdaq 2.37% after a WSJ report put OpenAI\'s revenue ~20% below target.',
+      why='AI doubts hit two continents; Bitcoin fell below $50,000.',
+      src='SE Daily · MarketWatch · Reuters', badge='CONFIRMED', scene='rout', geo=(37.57, 126.98), geo2=(40.7, -74.0)),
+ dict(n=3, tag='INDONESIA · PAPUA', head='Papua toll climbs to 62',
+      body='Police said on Friday that 62 people had died and 69 were injured after days of unrest in Indonesia\'s Papua region.',
+      why='11,111 people have been displaced, police say.',
+      src='CNA · Indonesian police', badge='OFFICIAL', scene='papua', geo=(-4.1, 138.9)),
+]
+CARDS = [
+ dict(n=4, tag='INDIA · ECONOMY', head='India lifts repo rate to 6.00%', body='Surprise half-point hike by the RBI; inflation at 6.1%.', src='RBI · The Pioneer', badge='OFFICIAL', scene='bank', geo=(19.07, 72.88)),
+ dict(n=5, tag='USA · JOBS', head='US payrolls shrink by 6,000', body='November jobs vs +90,000 expected; jobless rate 4.0%.', src='BLS · CNBC', badge='OFFICIAL', scene='jobs', geo=(38.9, -77.0)),
+ dict(n=6, tag='IRAN · HORMUZ', head='Iran says 3 tankers hit mines', body='IRGC claim; no ship named, not independently verified.', src='IRGC · OilPrice.com', badge='CLAIM', scene='tanker', geo=(26.6, 56.3)),
+ dict(n=7, tag='TUNISIA · MIGRATION', head='Migrant boat sinks: 23 dead', body='Italy-bound boat went down off Chebba; search goes on.', src='State radio · Al Jazeera', badge='CONFIRMED', scene='boat', geo=(35.24, 11.1)),
+ dict(n=8, tag='ITALY · LABOUR', head='24-hour general strike', body='Grassroots unions halt trains, flights and schools.', src='US Embassy in Italy', badge='REPORTED', scene='strike', geo=(41.9, 12.5)),
+ dict(n=9, tag='AUSTRALIA · HEAT', head='Sydney hits 41.7°C', body='Summer\'s first big heatwave; total fire bans in force.', src='Weatherzone · BoM', badge='CONFIRMED', scene='heat', geo=(-33.87, 151.2)),
+ dict(n=10, tag='ECUADOR · FLOODS', head='Floods hit 13 provinces', body='1,343 people affected in 24 hours; 10 landslides.', src='Primicias · SNGR', badge='OFFICIAL', scene='flood', geo=(-1.8, -78.2)),
+ dict(n=11, tag='UAE · SPORT · F1', head='Norris fastest in Abu Dhabi', body='Practice 2 in 1:25.178, 0.141 s ahead of Verstappen.', src='F1 timing · BBC Sport', badge='OFFICIAL', scene='f1', geo=(24.47, 54.6)),
+ dict(n=12, tag='USA · SCIENCE', head='Ultrasound spots brain tumours', body='Caltech contrast agent finds glioblastoma in mice.', src='Nature Biomedical Eng.', badge='STUDY', scene='brain', geo=(34.14, -118.13)),
+ dict(n=13, tag='USA · SPACE', head='Falcon 9 lofts radar satellites', body='Canada\'s MDA Chorus aboard; lift-off 12:55 UTC.', src='Spaceflight Now', badge='CONFIRMED', scene='rocket', geo=(28.5, -80.6)),
+]
+BRIEFS = [
+ ('USA', 'Bolton gets 6 months over classified info', 'POLITICO'),
+ ('S. KOREA', 'Yoon\'s term cut to 23 years', 'YONHAP'),
+ ('PHILIPPINES', 'VP Sara Duterte takes the stand', 'PHILSTAR'),
+ ('URUGUAY', 'Milei takes Mercosur chair', 'RIO TIMES'),
+ ('CHESS', 'Game 9 drawn; Sindarov leads 5½–3½', 'FIDE'),
+ ('FOOTBALL', 'Ten-man PSG win 2-0 at Toulouse', 'REUTERS'),
+ ('CRICKET', 'S. Africa win by 123 runs', 'CRICINFO'),
+ ('FILM', '"The Odyssey" leads Critics Choice, 19 nods', 'RTÉ'),
+ ('KENYA', 'Police helicopter crash-lands', 'KENYANS.CO.KE'),
+ ('SAUDI', 'Houthi missile intercepted over Riyadh', 'SPA'),
+ ('PAKISTAN', 'Militants seize Reko Diq hostages', 'REUTERS'),
+ ('SOMALIA', 'Cholera cases hit a yearly high', 'WHO'),
+ ('CANADA', 'Adds 24,000 jobs; jobless rate 6.4%', 'STATCAN'),
+ ('UK / FRANCE', 'Call Russian "transcript" fake', 'GOV.UK'),
+ ('AUSTRALIA', 'Court: Woolworths discounts misled', 'ABC'),
+ ('SHIPPING', 'IMO agrees emissions plan', 'EU COMMISSION'),
+]
+NUMBERS = [('−5.01%', "Seoul's Kospi, one day"), ('62', 'dead in Papua unrest'), ('23', 'dead in boat off Tunisia'),
+           ('6.00%', 'India repo rate, +0.50'), ('−6,000', 'US jobs in November'), ('41.7°C', 'Sydney Airport')]
+N_TOTAL = len(LEADS) + len(CARDS) + len(BRIEFS)
+
 # ---------------------------------------------------------------- header
-d.rectangle([0, 0, W, 97], fill=NAVY)
-spaced(20, 10, 'THE WORLD IN ONE DAY', SANS_B(12), GOLD, 3)
-d.text((18, 26), 'Friday 4 December 2026', font=SER_B(40), fill=(250, 246, 236))
-d.text((20, 74), 'Kyiv mourns, then missiles return  ·  Papua toll rises  ·  Hormuz claim unverified', font=SER_I(13), fill=(200, 206, 220))
-for t, f, c, yy in [(f'{N_TOTAL} STORIES', SANS_B(20), (250, 246, 236), 14), ('6 CONTINENTS · 16 FIELDS', SANS_B(12), GOLD, 41), ('TIMES UTC', SANS_B(12), GOLD, 58), ('15 drawn · %d more inside' % len(BRIEFS), SER_I(11), (200, 206, 220), 77)]:
-    d.text((1004 - tw(t, f), yy), t, font=f, fill=c)
-d.rectangle([0, 97, W, 100], fill=RED)
+d.rectangle([0, 0, W, 92], fill=NAVY)
+spaced(18, 9, 'THE WORLD IN ONE DAY', SANS_B(12), GOLD, 3)
+d.text((16, 22), 'Friday 4 December 2026', font=SER_B(46), fill=(250, 246, 236))
+d.text((18, 72), 'Kyiv mourns, then missiles return  ·  AI-stock rout from Seoul to Wall Street  ·  23 dead off Tunisia', font=SANS_B(13), fill=(220, 226, 238))
+for t, f, c, yy in [(f'{N_TOTAL} STORIES', SANS_B(22), (250, 246, 236), 10), ('6 CONTINENTS', SANS_B(12), GOLD, 38), ('ALL DATED 4 DEC · TIMES UTC', SANS_B(11), GOLD, 54)]:
+    d.text((1008 - tw(t, f), yy), t, font=f, fill=c)
+d.rectangle([0, 92, W, 95], fill=RED)
 
 # numbers band
-d.rectangle([0, 100, W, 147], fill=PAPER)
-d.text((20, 105), 'FRIDAY IN NUMBERS', font=SANS_B(11), fill=RED)
-cw = (W - 40) / len(NUMBERS)
-for i, (big, a, b) in enumerate(NUMBERS):
-    x0 = 20 + i * cw
-    if i: d.line([x0 - 6, 120, x0 - 6, 143], fill=LINE)
-    fb = SER_B(18); d.text((x0, 120), big, font=fb, fill=INK)
-    xx = x0 + tw(big, fb) + 6
-    d.text((xx, 121), a, font=SANS(10), fill=GREY); d.text((xx, 132), b, font=SANS(10), fill=GREY)
-
-# timeline
-d.rectangle([0, 147, W, 168], fill=TEAL)
-d.text((20, 151), 'TIMELINE UTC', font=SANS_B(11), fill=(250, 220, 140))
-x = 120
-segs = []
-for t, lab in TIMELINE: segs.append((t, lab))
-total = sum(tw(t + ' ', SANS_B(12)) + tw(l, SANS(12)) for t, l in segs)
-gap = (1004 - 120 - total) / (len(segs) - 1 + 0.0001)
-for t, lab in segs:
-    d.text((x, 151), t, font=SANS_B(12), fill='white')
-    x2 = x + tw(t + ' ', SANS_B(12)); d.text((x2, 151), lab, font=SANS(12), fill=(230, 240, 240))
-    xe = x2 + tw(lab, SANS(12)); x = xe + gap
-    if x < 1000: d.text((xe + gap / 2 - 3, 150), '·', font=SANS_B(12), fill=(180, 220, 220))
+NY = 100
+d.rounded_rectangle([12, NY, 1012, NY + 58], 4, fill=PAPER, outline=LINE)
+d.rectangle([12, NY, 106, NY + 58], fill=RED)
+d.text((20, NY + 13), 'FRIDAY', font=SANS_CB(12), fill='white'); d.text((20, NY + 30), 'IN NUMBERS', font=SANS_CB(12), fill='white'); assert tw('IN NUMBERS', SANS_CB(12)) < 84, tw('IN NUMBERS', SANS_CB(12))
+cw = (1012 - 112) / len(NUMBERS)
+for i, (big, cap) in enumerate(NUMBERS):
+    x0 = 114 + i * cw
+    if i: d.line([x0 - 5, NY + 8, x0 - 5, NY + 50], fill=LINE)
+    fb = SER_B(25)
+    while tw(big, fb) > cw - 14: fb = SER_B(fb.size - 1)
+    d.text((x0 + 4, NY + 4), big, font=fb, fill=INK)
+    fc = SANS_C(11)
+    d.text((x0 + 4, NY + 38), cap, font=fc, fill=GREY); assert tw(cap, fc) < cw - 8, cap
 
 # ---------------------------------------------------------------- cards
+def stamp(x, y, t, big):
+    f = SANS_B(12 if big else 10); bw = tw(t, f) + 14
+    d.rectangle([x - bw, y, x, y + (20 if big else 16)], fill=RED)
+    d.text((x - bw + 7, y + 3), t, font=f, fill='white')
+
 def card(c, x, y, w, h, big):
     global d
     d.rounded_rectangle([x, y, x + w, y + h], 4, fill=PAPER, outline=LINE)
-    ih = 60 if big else 37
-    tmp = Image.new('RGB', (w - 12, ih), PAPER); keep = d; d = ImageDraw.Draw(tmp)
-    scene(c['scene'], 0, 0, w - 12, ih); d = keep; im.paste(tmp, (x + 6, y + 6))
-    r = 12 if big else 10
-    d.ellipse([x + 10, y + 10, x + 10 + 2 * r, y + 10 + 2 * r], fill=RED, outline='white', width=2)
-    t = str(c['n']); f = SANS_B(13 if big else 11); d.text((x + 10 + r - tw(t, f) / 2, y + 10 + r - (8 if big else 7)), t, font=f, fill='white')
-    yy = y + ih + (11 if big else 7)
-    d.text((x + 8, yy), c['tag'], font=SANS_B(10 if big else 9), fill=TEAL); yy += 13 if big else 11
-    sz = 18 if big else 14
-    while tw(c['head'], SER_B(sz)) > w - 16: sz -= 1
-    fh = SER_B(sz); d.text((x + 8, yy), c['head'], font=fh, fill=INK); yy += sz + (5 if big else 3)
-    fb = SER(11 if big else 10); lh = 13 if big else 12
-    lines = wrap(c['body'], fb, w - 16)
-    room = int((y + h - 16 - yy) // lh)
-    assert len(lines) <= room, (c['n'], lines, room)
-    for ln in lines:
-        d.text((x + 8, yy), ln, font=fb, fill=(60, 58, 56)); yy += lh
-    fs = SER_I(9); d.text((x + 8, y + h - 15), c['src'], font=fs, fill=GREY)
-    b = c['badge']; fbg = SANS_B(8); bw = tw(b, fbg) + 10
-    d.rounded_rectangle([x + w - 8 - bw, y + h - 16, x + w - 8, y + h - 5], 2, fill=BADGE[b])
-    d.text((x + w - 8 - bw + 5, y + h - 15), b, font=fbg, fill='white')
+    ih = 98 if big else 54
+    tmp = Image.new('RGB', (w - 2, ih), PAPER); keep = d; d = ImageDraw.Draw(tmp)
+    scene2(c['scene'], 0, 0, w - 2, ih); d = keep; im.paste(tmp, (x + 1, y + 1))
+    if big and c.get('stamp'): stamp(x + w - 1, y + 1, c['stamp'], True)
+    r = 13 if big else 11
+    d.ellipse([x + 8, y + 8, x + 8 + 2 * r, y + 8 + 2 * r], fill=RED, outline='white', width=2)
+    t = str(c['n']); f = SANS_B(14 if big else 12); d.text((x + 8 + r - tw(t, f) / 2, y + 8 + r - (9 if big else 8)), t, font=f, fill='white')
+    pad = 12 if big else 8
+    yy = y + ih + (9 if big else 6)
+    d.text((x + pad, yy), c['tag'], font=SANS_B(11) if big else SANS_CB(10), fill=RED)
+    if not big:
+        b = c['badge']; fbg = SANS_CB(9); bw = tw(b, fbg) + 10
+        assert x + pad + tw(c['tag'], SANS_CB(10)) + 4 < x + w - pad - bw, c['n']
+        d.rounded_rectangle([x + w - pad - bw, yy - 1, x + w - pad, yy + 12], 2, fill=BADGE[b])
+        d.text((x + w - pad - bw + 5, yy), b, font=fbg, fill='white')
+    yy += 16 if big else 14
+    fh = SER_B(22) if big else SERC_B(16); lh = 26 if big else 18
+    lines = wrap(c['head'], fh, w - 2 * pad); assert len(lines) <= 2, (c['n'], lines)
+    for ln in lines: d.text((x + pad, yy), ln, font=fh, fill=INK); yy += lh
+    yy += 3 if big else 1
+    fb = SANS_C(13 if big else 12); lb = 16 if big else 13
+    lines = wrap(c['body'], fb, w - 2 * pad)
+    for ln in lines: d.text((x + pad, yy), ln, font=fb, fill=(52, 52, 56)); yy += lb
+    if big:
+        yy += 5
+        fw = SANS_C(12); lab = 'WHY IT MATTERS '
+        wl = wrap(c['why'], fw, w - 2 * pad - 10 - tw(lab, SANS_CB(12)))
+        bh = 8 + 15 * len(wl)
+        d.rectangle([x + pad, yy, x + w - pad, yy + bh], fill=(244, 236, 222)); d.rectangle([x + pad, yy, x + pad + 3, yy + bh], fill=RED)
+        d.text((x + pad + 8, yy + 4), lab, font=SANS_CB(12), fill=RED)
+        for k, ln in enumerate(wl): d.text((x + pad + 8 + tw(lab, SANS_CB(12)), yy + 4 + 15 * k), ln, font=fw, fill=INK)
+        yy += bh
+    fs = SANS_C(11 if big else 10)
+    src = 'Fri 4 Dec · ' + c['src']
+    print('fit', c['n'], y + h - 20 - yy)
+    d.text((x + pad, y + h - (19 if big else 16)), src, font=fs, fill=GREY)
+    b = c['badge']
+    if big:
+        fbg = SANS_B(10); bw = tw(b, fbg) + 12
+        if not x + pad + tw(src, fs) + 6 < x + w - pad - bw: print('SRC', c['n'])
+        d.rounded_rectangle([x + w - pad - bw, y + h - 22, x + w - pad, y + h - 6], 2, fill=BADGE[b])
+        d.text((x + w - pad - bw + 6, y + h - 20), b, font=fbg, fill='white')
+    else:
+        if not tw(src, fs) < w - 2 * pad: print('SRC', c['n'])
+        pass
 
-for i, c in enumerate(LEADS): card(c, 16 + i * 333, 176, 324, 168, True)
+HY, HH = 166, 302
+for i, c in enumerate(LEADS): card(c, 12 + i * 336, HY, 328, HH, True)
+CY, CH, CWD = HY + HH + 8, 158, 194
 for i, c in enumerate(CARDS):
-    r, k = divmod(i, 4)
-    card(c, 16 + k * 250, 352 + r * 122, 242, 114, False)
+    r, k = divmod(i, 5)
+    card(c, 12 + round(k * (CWD + 7.5)), CY + r * (CH + 8), CWD, CH, False)
 
 # ---------------------------------------------------------------- map
-MX, MY, MW, MH = 16, 720, 330, 228
+BY = CY + 2 * (CH + 8)
+MX, MY, MW, MH = 12, BY, 300, 968 - BY - 6
 d.rounded_rectangle([MX, MY, MX + MW, MY + MH], 4, fill=(226, 236, 240), outline=LINE)
-d.text((MX + 10, MY + 8), 'WHERE IT HAPPENED', font=SANS_B(11), fill=INK)
-fi = SER_I(9); t = 'pins 1–15'; d.text((MX + MW - 10 - tw(t, fi), MY + 9), t, font=fi, fill=GREY)
-mx0, my0, mw, mh = MX + 8, MY + 26, MW - 16, MH - 46
+mx0, my0, mw, mh = MX + 6, MY + 24, MW - 12, MH - 30
 def proj(lat, lon):
     return mx0 + (lon + 170) / 360 * mw, my0 + (75 - lat) / 132 * mh
 geo = json.load(open(os.path.join(HERE, 'land.geojson')))
@@ -355,55 +394,59 @@ for ft in geo['features']:
     g = ft['geometry']; polys = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
     for p in polys:
         ring = [proj(la, lo) for lo, la in p[0] if la > -57]
-        if len(ring) > 2: d.polygon(ring, fill=(170, 196, 160), outline=(140, 168, 132))
+        if len(ring) > 2: d.polygon(ring, fill=(178, 200, 168), outline=(150, 172, 140))
 placed = []
+pins = []
 for c in LEADS + CARDS:
-    bx, by = proj(*c['geo'])
-    for ox, oy in [(0, 0), (14, 0), (-14, 0), (0, 14), (0, -14), (14, 14), (-14, 14), (14, -14), (-14, -14), (28, 0), (-28, 0), (0, 28)]:
+    pins.append((c['n'], c['geo']))
+    if 'geo2' in c: pins.append((c['n'], c['geo2']))
+for n, (la, lo) in pins:
+    bx, by = proj(la, lo)
+    for ox, oy in [(0, 0), (15, 0), (-15, 0), (0, 15), (0, -15), (15, 15), (-15, 15), (15, -15), (-15, -15), (30, 0), (-30, 0)]:
         px, py = bx + ox, by + oy
-        if all((px - a) ** 2 + (py - b) ** 2 >= 15 ** 2 for a, b in placed): break
+        if all((px - a) ** 2 + (py - b) ** 2 >= 16 ** 2 for a, b in placed): break
     if (px, py) != (bx, by): d.line([bx, by, px, py], fill=RED, width=1); d.ellipse([bx - 2, by - 2, bx + 2, by + 2], fill=RED)
     placed.append((px, py))
-    d.ellipse([px - 7, py - 7, px + 7, py + 7], fill=RED, outline='white', width=1)
-    t = str(c['n']); f = SANS_B(8); d.text((px - tw(t, f) / 2, py - 5), t, font=f, fill='white')
-d.rectangle([MX + 4, MY + 4, MX + 150, MY + 22], fill=(226, 236, 240)); d.text((MX + 10, MY + 8), 'WHERE IT HAPPENED', font=SANS_B(11), fill=INK)
-d.text((MX + 10, MY + MH - 16), 'Pins shifted where close; ticks mark exact spots', font=SER_I(9), fill=GREY)
+    col = RED if n <= 3 else NAVYB
+    d.ellipse([px - 8, py - 8, px + 8, py + 8], fill=col, outline='white', width=1)
+    t = str(n); f = SANS_B(9); d.text((px - tw(t, f) / 2, py - 6), t, font=f, fill='white')
+d.rectangle([MX + 1, MY + 1, MX + MW - 1, MY + 21], fill=(226, 236, 240))
+d.text((MX + 10, MY + 5), 'WHERE IT HAPPENED', font=SANS_B(12), fill=INK)
+t = 'red = top stories'; f = SANS_C(10); d.text((MX + MW - 10 - tw(t, f), MY + 6), t, font=f, fill=RED)
 
 # ---------------------------------------------------------------- also list
-AX, AY, AW, AH = 356, 720, 650, 228
-d.rounded_rectangle([AX, AY, AX + AW, AY + AH], 4, fill=PAPER, outline=LINE)
-d.text((AX + 10, AY + 8), 'ALSO ON FRIDAY 4 DECEMBER', font=SANS_B(12), fill=INK)
-t = '16–%d' % N_TOTAL; f = SER_B(12); d.text((AX + AW - 10 - tw(t, f), AY + 8), t, font=f, fill=RED)
+AX, AY, AW, AH = 320, BY, 692, MH
+d.rounded_rectangle([AX, AY, AX + AW, AY + AH], 4, fill=NAVY)
+d.text((AX + 12, AY + 7), 'ALSO ON FRIDAY 4 DECEMBER', font=SANS_B(13), fill='white')
+t = '%d more dated stories · source on the right' % len(BRIEFS); f = SANS_C(11); d.text((AX + AW - 12 - tw(t, f), AY + 9), t, font=f, fill=GOLD)
 half = (len(BRIEFS) + 1) // 2
-for i, (place, txt, src, fld, reg) in enumerate(BRIEFS):
+rowh = (AH - 34) / half
+for i, (place, txt, src) in enumerate(BRIEFS):
     col, row = divmod(i, half)
-    x0 = AX + 10 + col * 322; y0 = AY + 28 + row * 11.6
-    n = str(16 + i)
-    d.text((x0, y0), n, font=SANS_B(9), fill=RED)
-    xp = x0 + 18; d.text((xp, y0), place, font=SANS_CB(9), fill=INK)
-    xp += tw(place, SANS_CB(9)) + 5
-    rest = txt + ' — ' + src
-    f = SER(9)
-    while tw(rest, f) > x0 + 312 - xp and ' — ' in rest: rest = txt
-    d.text((xp, y0), rest, font=f, fill=(55, 55, 55))
+    x0 = AX + 12 + col * 340; y0 = AY + 30 + row * rowh
+    if row: d.line([x0, y0 - 2, x0 + 328, y0 - 2], fill=(44, 58, 92))
+    n = str(len(LEADS) + len(CARDS) + 1 + i)
+    d.text((x0, y0), n, font=SANS_B(11), fill=GOLD)
+    fp = SANS_CB(12); d.text((x0 + 22, y0), place, font=fp, fill=(255, 196, 120))
+    xp = x0 + 22 + tw(place, fp) + 6
+    fs = SANS_B(8); sx = x0 + 328 - tw(src, fs)
+    ft = SANS_C(12)
+    assert xp + tw(txt, ft) < sx - 6, (txt, xp + tw(txt, ft), sx)
+    d.text((xp, y0), txt, font=ft, fill=(236, 238, 244))
+    d.text((sx, y0 + 3), src, font=fs, fill=(150, 162, 190))
 
-# ---------------------------------------------------------------- coverage + date check
-REG = {'eu': 0, 'as': 0, 'me': 0, 'af': 0, 'am': 0, 'oc': 0}
-regmap = {1: 'eu', 2: 'as', 3: 'me', 4: 'as', 5: 'am', 6: 'am', 7: 'as', 8: 'am', 9: 'af', 10: 'oc', 11: 'eu', 12: 'me', 13: 'am', 14: 'am', 15: 'am'}
-for v in regmap.values(): REG[v] += 1
-for b in BRIEFS:
-    if b[4] in REG: REG[b[4]] += 1
-d.rectangle([0, 954, W, 956], fill=NAVY)
-cov = 'COVERAGE   Europe %d · Asia %d · Middle East %d · Africa %d · Americas %d · Oceania %d  ·  16 FIELDS  war, conflict, energy, economy, markets, justice, politics, labour, climate, weather, disaster, health, science, space, sport, culture' % (REG['eu'], REG['as'], REG['me'], REG['af'], REG['am'], REG['oc'])
-assert tw(cov, SANS_C(9)) < 992, tw(cov, SANS_C(9)); d.text((16, 959), cov, font=SANS_C(9), fill=NAVY)
-fd = SERS = SER(9)
-dc = 'DATE CHECK — not 4 Dec, left out: Gonzalez lands in Caracas · Ethiopia constitution vote · Art Basel opens (all 3 Dec). MiniMax model out 3 Dec: only Friday\'s share jump shown. Kyiv toll, Sarov blast: earlier events, labelled.'
-yy = 973
-L = wrap(dc, fd, 670); assert len(L) <= 2, L
-for ln in L: d.text((16, yy), ln, font=fd, fill=INK); yy += 12
-for i, (t, c) in enumerate([('CONFIRMED 2+ outlets · OFFICIAL govt/court/agency', GREY), ('CLAIM one side, unverified · REPORTED single source', GREY), ('Drawings are illustrations, not photos.', GREY)]):
-    d.text((700, 973 + i * 12), t, font=SANS(9), fill=c)
-d.text((16, 1010), 'THE WORLD IN ONE DAY — Friday 4 December 2026 · %d stories · sources as labelled' % N_TOTAL, font=SANS_B(9), fill=NAVY)
+# ---------------------------------------------------------------- date check + legend
+d.rectangle([0, 968, W, H], fill=NAVY)
+fd = SANS_C(11)
+dc1 = 'DATE CHECK — not 4 Dec (UTC), so left out: Kim Jong Un\'s train return · Sarov plant blast · González lands in Caracas · Art Basel opens (all 3 Dec)'
+d.text((14, 973), dc1, font=fd, fill=(255, 214, 150)); assert tw(dc1, fd) < 996, tw(dc1, fd)
+x = 14
+for b, txt in [('OFFICIAL', "authority's own word"), ('CONFIRMED', '2+ outlets'), ('REPORTED', 'one outlet'), ('CLAIM', 'one side, unverified'), ('STUDY', 'peer-reviewed paper')]:
+    fbg = SANS_B(9); bw = tw(b, fbg) + 10
+    d.rounded_rectangle([x, 994, x + bw, 1008], 2, fill=BADGE[b]); d.text((x + 5, 996), b, font=fbg, fill='white')
+    x += bw + 5; d.text((x, 994), txt, font=SANS_C(11), fill=(220, 226, 238)); x += tw(txt, SANS_C(11)) + 16
+t = 'drawings made in code, not photos'; d.text((1010 - tw(t, SANS_C(11)), 994), t, font=SER_I(11) if False else SANS_C(11), fill=(170, 180, 200))
+assert x < 1010 - tw(t, SANS_C(11)), x
 
 out = os.path.join(HERE, '..', 'entry.png')
 im.save(out, optimize=True)
