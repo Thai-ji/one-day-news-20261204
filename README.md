@@ -21,3 +21,9 @@ MAKEFUN_OUTPUT_DIR=./dist python main.py
 ## Output
 
 Writes `entry.png` at 1024x1024 into the output directory.
+
+## Source
+
+`entry.png` is drawn entirely in code (no image model): `python src/compose.py` re-renders it
+with Pillow, using the bundled DejaVu fonts (DejaVu fonts license) and `src/land.geojson`
+(Natural Earth, public domain) for the map.
